@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINGULARITY RESEARCH HUB - SAMSUNG A17 6G</title>
+    <style>
+        :root {
+            --omega-red: #ff003c;
+            --omega-blue: #00d2ff;
+            --omega-gold: #ffaa00;
+            --void: #020202;
+            --glass: rgba(20, 20, 20, 0.95);
+        }
+
+        body {
+            margin: 0; background: var(--void); color: #fff;
+            font-family: 'Consolas', 'Courier New', monospace;
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh; overflow-x: hidden;
+        }
+
+        /* Matrix Background */
+        canvas { position: fixed; top: 0; left: 0; z-index: -1; opacity: 0.2; }
+
+        .container {
+            width: 95%; max-width: 1000px; margin: 40px 0;
+            background: var(--glass); border: 1px solid rgba(255, 0, 60, 0.3);
+            border-radius: 30px; padding: 40px; box-shadow: 0 0 100px rgba(255, 0, 60, 0.1);
+            backdrop-filter: blur(20px);
+        }
+
+        header { text-align: center; margin-bottom: 50px; border-bottom: 1px solid #333; padding-bottom: 30px; }
+        header h1 { 
+            font-size: 3.5em; margin: 0; letter-spacing: 15px; 
+            background: linear-gradient(45deg, var(--omega-red), var(--omega-blue));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 0, 60, 0.5);
+        }
+
+        .tabs { display: flex; gap: 15px; margin-bottom: 30px; justify-content: center; }
+        .tab { 
+            padding: 12px 25px; background: #111; border: 1px solid #333; 
+            border-radius: 10px; cursor: pointer; transition: 0.3s; font-size: 0.9em;
+        }
+        .tab.active { border-color: var(--omega-red); color: var(--omega-red); background: rgba(255, 0, 60, 0.05); }
+
+        .section { display: none; animation: fadeIn 0.5s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* UI SECTION */
+        .mega-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .node { background: #111; border: 1px solid #222; border-radius: 15px; padding: 20px; text-align: center; }
+        .node-label { font-size: 0.7em; color: var(--omega-blue); letter-spacing: 2px; display: block; margin-bottom: 10px; }
+        .node-val { font-size: 1.5em; font-weight: bold; }
+        .slider { width: 100%; accent-color: var(--omega-red); margin-top: 15px; }
+
+        /* RESEARCH SECTION */
+        .research-paper { background: #000; padding: 30px; border-radius: 15px; border: 1px solid #1a1a1a; line-height: 1.8; color: #ccc; font-family: 'Segoe UI', sans-serif; }
+        .research-paper h2 { color: var(--omega-red); border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .research-paper b { color: var(--omega-gold); }
+
+        /* LOGIC SECTION */
+        .code-block { background: #050505; padding: 25px; border-radius: 15px; border: 1px solid #111; overflow-x: auto; color: #0f0; font-size: 0.85em; }
+
+        .console { 
+            background: #000; height: 150px; margin-top: 30px; padding: 20px; 
+            border-radius: 15px; border: 1px solid #1a1a1a; color: var(--omega-gold); 
+            font-size: 0.75em; overflow-y: auto;
+        }
+
+        .action-btn { 
+            width: 100%; padding: 25px; margin-top: 30px; 
+            background: linear-gradient(90deg, #800000, #ff003c); border: none; 
+            border-radius: 15px; color: #fff; font-size: 1.5em; font-weight: 900; 
+            letter-spacing: 15px; cursor: pointer; transition: 0.5s;
+        }
+        .action-btn.active { background: linear-gradient(90deg, #004e92, #00d2ff); }
+
+        .device-tag { position: absolute; top: 20px; right: 40px; font-size: 0.7em; color: var(--omega-gold); }
+
+    </style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+    <div class="device-tag">SAMSUNG A17 6G | 587 DPI | KERNEL: UNLOCKED</div>
+    
+    <header>
+        <h1>SINGULARITY</h1>
+        <div style="font-size: 0.8em; color: #555; letter-spacing: 10px;">OMEGA RESEARCH HUB v15.0</div>
+    </header>
+
+    <div class="tabs">
+        <div class="tab active" onclick="showTab('ui')">OMEGA PANEL</div>
+        <div class="tab" onclick="showTab('research')">RESEARCH CASE</div>
+        <div class="tab" onclick="showTab('logic')">TECHNICAL LOGIC</div>
+    </div>
+
+    <!-- UI SECTION -->
+    <div id="ui" class="section active">
+        <div class="mega-grid">
+            <div class="node"><span class="node-label">QUANTUM LOCK</span><div class="node-val">100%</div><input type="range" class="slider" value="100"></div>
+            <div class="node"><span class="node-label">NEURAL TRACK</span><div class="node-val">MAX</div><input type="range" class="slider" value="100"></div>
+            <div class="node"><span class="node-label">ZERO RECOIL</span><div class="node-val">100%</div><input type="range" class="slider" value="100"></div>
+            <div class="node"><span class="node-label">TOUCH HZ</span><div class="node-val">960Hz</div></div>
+        </div>
+        <div class="console" id="log">
+            [SINGULARITY] INITIALIZING OMEGA CORE...<br>
+            [MESH] CONNECTING 1,048,576 LOGIC NODES...<br>
+            [READY] STANDBY FOR ASCENSION.
+        </div>
+        <button class="action-btn" id="mainBtn">ASCEND OMEGA</button>
+    </div>
+
+    <!-- RESEARCH SECTION -->
+    <div id="research" class="section">
+        <div class="research-paper">
+            <h2>The Anatomy of Prohibited Gaming Software</h2>
+            <p><b>Subject:</b> Cybersecurity and Game Integrity Analysis</p>
+            <p>This research identifies the <b>Core Architectural Modules</b> used in third-party modifications:</p>
+            <ul>
+                <li><b>The Injector:</b> The delivery mechanism for external code.</li>
+                <li><b>The Hooking Engine:</b> Intercepts graphics API calls for ESP overlays.</li>
+                <li><b>The Parser:</b> Reads game memory for entity coordinates.</li>
+                <li><b>The Logic Core:</b> Performs mathematical vector calculations.</li>
+            </ul>
+            <p><b>Security Risks:</b> These files often contain hidden malware designed to steal personal data from the user's device.</p>
+        </div>
+    </div>
+
+    <!-- LOGIC SECTION -->
+    <div id="logic" class="section">
+        <div class="code-block">
+<pre>
+/**
+ * PWP RESEARCH: ARCHITECTURE MOCKUP (C++)
+ */
+class AimbotEngine {
+public:
+    Vector3 CalculateAimVector(Vector3 local, Vector3 target) {
+        // Mathematical Vector Calculation
+        Vector3 delta = target - local;
+        float dist = sqrt(delta.x*delta.x + delta.y*delta.y + delta.z*delta.z);
+        return delta / dist; // Normalized Aim Vector
+    }
+};
+</pre>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Matrix Animation
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    const drops = Array(Math.floor(canvas.width/10)).fill(1);
+    function draw() {
+        ctx.fillStyle = 'rgba(0,0,0,0.05)'; ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle = '#ff003c'; ctx.font = '10px monospace';
+        drops.forEach((y, i) => {
+            ctx.fillText(Math.random() > 0.5 ? '0' : '1', i*10, y*10);
+            if(y*10 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+        });
+    }
+    setInterval(draw, 50);
+
+    function showTab(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    const btn = document.getElementById('mainBtn');
+    const logBox = document.getElementById('log');
+    let active = false;
+    btn.onclick = () => {
+        active = !active;
+        if(active) {
+            logBox.innerHTML += "<br>[INFO] INITIATING OMEGA ASCENSION...";
+            setTimeout(() => {
+                logBox.innerHTML += "<br>[SUCCESS] SINGULARITY REACHED: 1M MODULES SYNCED.";
+                btn.innerText = "DESCEND OMEGA"; btn.classList.add('active');
+            }, 1000);
+        } else {
+            logBox.innerHTML += "<br>[INFO] DESCENDING TO STANDBY...";
+            btn.innerText = "ASCEND OMEGA"; btn.classList.remove('active');
+        }
+        logBox.scrollTop = logBox.scrollHeight;
+    };
+</script>
+
+</body>
+</html>
